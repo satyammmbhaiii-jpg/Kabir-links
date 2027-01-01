@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0f14">
+<meta name="description" content="AI Tools, Websites, Android Apps. Saare projects aur links ek hi jagah.">
+<title>Kabir | Web &amp; App Developer</title>
+<style>
+:root{--bg:#0d0f14;--card:#161922;--gold:#f5c518;--text:#fff;--muted:#a4a9b8;--line:#272b38;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+main{max-width:460px;margin:auto;padding:calc(72px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom));text-align:center}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+a{color:inherit;text-decoration:none}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#share{position:absolute;top:calc(16px + env(safe-area-inset-top));right:16px;display:flex;gap:8px;align-items:center;font-size:14px}
+.ring{width:112px;height:112px;margin:auto;border-radius:50%;padding:3px;border:2px solid var(--gold);box-shadow:0 0 28px #f5c51866;animation:glow 3s ease-in-out infinite}
+.ring div{width:100%;height:100%;border-radius:50%;background:var(--card) center/cover;display:grid;place-items:center;font-size:42px;font-weight:800;color:var(--gold)}
+@keyframes glow{50%{box-shadow:0 0 44px #f5c518aa}}
+h1{font-size:1.5rem;margin-top:18px;letter-spacing:-.02em}
+.bio{color:var(--muted);margin:6px auto 0;max-width:34ch}
+.social{display:flex;justify-content:center;gap:12px;margin:20px 0 28px}
+.social a{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}
+.link{display:flex;align-items:center;gap:14px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.icon{flex:none;width:46px;height:46px;border-radius:12px;background:#f5c5181f;color:var(--gold);display:grid;place-items:center;font-size:22px}
+.link span:last-child{min-width:0;overflow-wrap:anywhere}
+.link strong{display:block}
+.link small{color:var(--muted)}
+.link,.social a,button{transition:transform .15s,border-color .2s,color .2s}
+.link:active,.social a:active,button:active{transform:scale(.96)}
+@media(hover:hover){.link:hover{transform:translateY(-2px);border-color:var(--gold)}.social a:hover,button:hover{color:var(--gold);border-color:var(--gold)}}
+footer{margin-top:28px;color:var(--muted);font-size:13px;display:flex;justify-content:center;align-items:center;gap:8px}
+#gear{background:none;border:0;opacity:.55}
+#drawer{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:auto;max-height:85vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px #000a;z-index:2}
+[hidden]{display:none!important}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:8px}
+.primary{width:100%;background:var(--gold);color:#0d0f14;border-color:var(--gold);font-weight:700;margin-bottom:8px}
+@media(hover:hover){button.primary:hover{color:#0d0f14}}
+.row{display:flex;gap:6px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.row span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row button{padding:6px 10px}
+.wide{width:100%;margin-top:8px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--gold);color:#0d0f14;font-weight:600;padding:9px 16px;border-radius:99px;z-index:3;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<button id="share" type="button"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 .5l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-6-.5l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Share</button>
+
+<main>
+  <div class="ring"><div id="avatar">K</div></div>
+  <h1>Kabir | Web &amp; App Developer</h1>
+  <p class="bio">AI Tools • Websites • Android Apps | Saare projects aur links ek hi jagah</p>
+  <nav class="social" id="social" aria-label="Social links"></nav>
+  <section id="links"></section>
+  <footer>© <span id="year"></span> Kabir<button id="gear" type="button" aria-label="Edit links">⚙️</button></footer>
+</main>
+
+<div id="drawer" hidden role="dialog" aria-label="Link editor">
+  <div class="head"><strong>Edit links</strong><button id="close" type="button">Close</button></div>
+  <div id="lock">
+    <input id="pin" type="password" inputmode="numeric" placeholder="Enter PIN" aria-label="PIN">
+    <button id="unlock" class="primary" type="button">Unlock</button>
+  </div>
+  <div id="editor" hidden>
+    <input id="fTitle" placeholder="Title" aria-label="Title">
+    <input id="fSub" placeholder="Subtitle" aria-label="Subtitle">
+    <input id="fUrl" type="url" placeholder="https://..." aria-label="URL">
+    <input id="fIcon" placeholder="Emoji, or: briefcase, globe, phone, chat" aria-label="Icon">
+    <button id="save" class="primary" type="button">Add link</button>
+    <div id="list"></div>
+    <button id="copy" class="primary wide" type="button">Copy Updated Code</button>
+    <button id="reset" class="wide" type="button">Discard local changes</button>
+  </div>
+</div>
+<div id="toast" role="status" hidden></div>
+
+<script>
+/* ========== PROFILE SETTINGS (edit here) ========== */
+const PIN = "1234"; // Only hides the editor. Anyone can read this in the source.
+const PHOTO = "";   // e.g. "photo.jpg" (upload it next to index.html)
+const socials = {
+  instagram: "https://instagram.com/appwala.kabir",
+  github: "https://github.com/satyammmbhaiii-jpg",
+  whatsapp: "https://wa.me/910000000000",
+  email: "mailto:you@example.com"
+};
+
+/* ========== YOUR LINKS ==========
+   Add, edit or reorder the blocks below.
+   icon: "briefcase", "globe", "phone", "chat" or any emoji.
+   Paste the "Copy Updated Code" output over everything from
+   START to END.
+*/
+// ---- START ----
+const myLinks = [
+  {
+    "title": "My Portfolio",
+    "subtitle": "Dekho mera kaam",
+    "url": "https://satyammmbhaiii-jpg.github.io/kabir.portfolio/",
+    "icon": "briefcase"
+  },
+  {
+    "title": "Free Apps & Projects",
+    "subtitle": "Try karo, bilkul free",
+    "url": "https://example.com/apps",
+    "icon": "phone"
+  },
+  {
+    "title": "WhatsApp Contact",
+    "subtitle": "Project ke liye message karo",
+    "url": "https://wa.me/910000000000",
+    "icon": "chat"
+  }
+];
+// ---- END ----
+
+/* ========== APP CODE (no need to edit) ========== */
+const $ = id => document.getElementById(id);
+const wrap = d => '<svg viewBox="0 0 24 24">' + d + '</svg>';
+const ICONS = {
+  briefcase: wrap('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 13h18"/>'),
+  globe: wrap('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'),
+  phone: wrap('<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>'),
+  chat: wrap('<path d="M21 12a8 8 0 0 1-12 7l-5 2 1.5-5A8 8 0 1 1 21 12z"/>'),
+  instagram: wrap('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>'),
+  github: wrap('<path d="M9 19c-4 1.500-4-2-6-2m12 5v-4c0-1 0-1.500-.5-2 3-.3 6-1.500 6-6.5a5 5 0 0 0-1.500-3.500 4.600 4.600 0 0 0-.1-3.500s-1.200-.3-3.900 1.500a13 13 0 0 0-6 0C6.300 2.200 5.100 2.500 5.100 2.500A4.600 4.600 0 0 0 5 6a5 5 0 0 0-1.500 3.500c0 5 3 6.200 6 6.500-.5.5-.5 1-.5 2v4"/>'),
+  email: wrap('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>')
+};
+ICONS.whatsapp = ICONS.chat;
+
+const store = {
+  get(){ try { return JSON.parse(localStorage.getItem("linkhub")); } catch(e){ return null; } },
+  set(v){ try { localStorage.setItem("linkhub", JSON.stringify(v)); return true; } catch(e){ return false; } },
+  clear(){ try { localStorage.removeItem("linkhub"); } catch(e){} }
+};
+// A saved draft is used only while the code's myLinks is unchanged.
+const base = JSON.stringify(myLinks);
+const clone = () => JSON.parse(base);
+const saved = store.get();
+let links = saved && saved.base === base && Array.isArray(saved.links) ? saved.links : clone();
+let editing = -1, toastTimer;
+
+const safeUrl = u => /^(https?:|mailto:|tel:)/i.test(u);
+
+function toast(msg){
+  $("toast").textContent = msg;
+  $("toast").hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $("toast").hidden = true, 2000);
+}
+
+function el(tag, cls, text){
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text) e.textContent = text;
+  return e;
+}
+
+function anchor(url, cls){
+  const a = el("a", cls);
+  a.href = safeUrl(url) ? url : "#";
+  if (/^http/i.test(url)) { a.target = "_blank"; a.rel = "noopener"; }
+  return a;
+}
+
+function render(){
+  $("links").replaceChildren(...links.map(l => {
+    const a = anchor(l.url, "link");
+    const icon = el("span", "icon");
+    if (Object.hasOwn(ICONS, l.icon)) icon.innerHTML = ICONS[l.icon];
+    else icon.textContent = l.icon || "🔗";
+    const txt = el("span");
+    txt.append(el("strong", "", l.title), el("small", "", l.subtitle));
+    a.append(icon, txt);
+    return a;
+  }));
+
+  $("list").replaceChildren(...links.map((l, i) => {
+    const row = el("div", "row");
+    row.append(el("span", "", l.title));
+    [["↑","Move up",() => move(i,-1)], ["↓","Move down",() => move(i,1)],
+     ["✏️","Edit",() => edit(i)], ["🗑️","Delete",() => { links.splice(i,1); commit("Deleted"); }]
+    ].forEach(([label, name, fn]) => {
+      const b = el("button", "", label);
+      b.type = "button";
+      b.setAttribute("aria-label", name + " " + l.title);
+      b.onclick = fn;
+      row.append(b);
+    });
+    return row;
+  }));
+}
+
+function commit(msg){
+  resetForm();
+  const ok = store.set({ base, links });
+  render();
+  toast(ok ? msg : "Not saved. Copy the code now.");
+}
+
+function move(i, step){
+  const j = i + step;
+  if (j < 0 || j >= links.length) return;
+  [links[i], links[j]] = [links[j], links[i]];
+  commit("Moved");
+}
+
+const fields = { title:"fTitle", subtitle:"fSub", url:"fUrl", icon:"fIcon" };
+
+function resetForm(){
+  editing = -1;
+  Object.values(fields).forEach(id => $(id).value = "");
+  $("save").textContent = "Add link";
+}
+
+function edit(i){
+  editing = i;
+  for (const key in fields) $(fields[key]).value = links[i][key] || "";
+  $("save").textContent = "Save changes";
+  $("fTitle").focus();
+}
+
+$("save").onclick = () => {
+  const item = {};
+  for (const key in fields) item[key] = $(fields[key]).value.trim();
+  if (!item.title) return toast("Add a title");
+  if (!safeUrl(item.url)) return toast("URL must start with https://");
+  const isEdit = editing > -1;
+  if (isEdit) links[editing] = item; else links.push(item);
+  commit(isEdit ? "Saved" : "Added");
+};
+
+async function copyText(text){
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch(e){
+    const t = el("textarea");
+    t.value = text;
+    document.body.append(t);
+    t.select();
+    const ok = document.execCommand("copy");
+    t.remove();
+    return ok;
+  }
+}
+
+$("copy").onclick = async () => {
+  const json = JSON.stringify(links, null, 2).replace(/</g, "\\u003c");
+  toast(await copyText("const myLinks = " + json + ";") ? "Code copied" : "Copy failed");
+};
+
+$("reset").onclick = () => {
+  store.clear();
+  links = clone();
+  resetForm();
+  render();
+  toast("Local changes discarded");
+};
+
+$("share").onclick = async () => {
+  const url = location.href.split("#")[0];
+  if (navigator.share) {
+    try { await navigator.share({ title: document.title, url }); return; }
+    catch(e){ if (e.name === "AbortError") return; }
+  }
+  toast(await copyText(url) ? "Link copied" : "Copy failed");
+};
+
+$("gear").onclick = () => { $("drawer").hidden = false; };
+$("close").onclick = () => { $("drawer").hidden = true; };
+$("unlock").onclick = () => {
+  if ($("pin").value !== PIN) return toast("Wrong PIN");
+  $("pin").value = "";
+  $("lock").hidden = true;
+  $("editor").hidden = false;
+};
+$("pin").onkeydown = e => { if (e.key === "Enter") $("unlock").click(); };
+
+for (const name in socials) {
+  const a = anchor(socials[name]);
+  a.innerHTML = ICONS[name];
+  a.setAttribute("aria-label", name);
+  $("social").append(a);
+}
+if (PHOTO) {
+  $("avatar").style.backgroundImage = 'url("' + PHOTO + '")';
+  $("avatar").textContent = "";
+}
+$("year").textContent = new Date().getFullYear();
+render();
+</script>
+</body>
+</html>
